@@ -25,7 +25,7 @@
     {
       "name": "uv",
       "variant": "core",
-      "version": "0.13.9",
+      "version": "0.13.10",
       "source": {
         "github": "astral-sh/uv",
         "tag": "{version}"
@@ -43,14 +43,14 @@
       ],
       "version_cmd": "uv --version",
       "sha256": {
-        "amd64": "a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5",
-        "arm64": "0797542018e541a9288855df555c8077eed06f7a47d206362030480e8ecc9f3d"
+        "amd64": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c",
+        "arm64": "14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2"
       }
     },
     {
       "name": "gh",
       "variant": "core",
-      "version": "2.105.0",
+      "version": "2.106.0",
       "source": {
         "github": "cli/cli",
         "tag": "v{version}"
@@ -67,8 +67,8 @@
       ],
       "version_cmd": "gh --version",
       "sha256": {
-        "amd64": "79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f",
-        "arm64": "b1278c75107423d818f1937fd92cafc9e5e9b606631568f68d7fb816f5885a02"
+        "amd64": "a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033",
+        "arm64": "5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67"
       }
     },
     {
@@ -420,7 +420,7 @@
     {
       "name": "opencode",
       "variant": "ai",
-      "version": "2.4.1",
+      "version": "2.4.2",
       "source": {
         "github": "anomalyco/opencode",
         "tag": "v{version}",
@@ -439,8 +439,8 @@
       ],
       "version_cmd": "opencode --version",
       "sha256": {
-        "amd64": "9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47",
-        "arm64": "cb28cf94541aeb62a4b2ea5997a99b5dd6bae595a772f36fbe279299f2032a4f"
+        "amd64": "452912288f934d1771bd5bd0d8611ba3a6adc3db3ac3333c37facf373770ba66",
+        "arm64": "bf8d18dde87224629341ff398e76c7c17216b9b406affc728b6c1a5c136abf93"
       }
     },
     {
