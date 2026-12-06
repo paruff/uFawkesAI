@@ -4,7 +4,7 @@
     {
       "name": "node",
       "variant": "core",
-      "version": "24.22.3",
+      "version": "24.23.0",
       "source": {
         "node_lts_major": "24"
       },
@@ -18,14 +18,14 @@
       "install": "prefix",
       "version_cmd": "node --version",
       "sha256": {
-        "amd64": "4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb",
-        "arm64": "6e51a2ada00f0011cc266f65d98922b403d7ad88f809ca2aa615a5fe1ce6e86c"
+        "amd64": "2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369",
+        "arm64": "2887a787e600588c0bac69748f8544b5627aff1e6957634225e6f59940297d7b"
       }
     },
     {
       "name": "uv",
       "variant": "core",
-      "version": "0.13.10",
+      "version": "0.13.13",
       "source": {
         "github": "astral-sh/uv",
         "tag": "{version}"
@@ -43,14 +43,14 @@
       ],
       "version_cmd": "uv --version",
       "sha256": {
-        "amd64": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c",
-        "arm64": "14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2"
+        "amd64": "f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9",
+        "arm64": "0fde2c32458c8679c6abfd391a99a3c313527d777859ac2331aa9882bff0aa9e"
       }
     },
     {
       "name": "gh",
       "variant": "core",
-      "version": "2.106.0",
+      "version": "2.106.1",
       "source": {
         "github": "cli/cli",
         "tag": "v{version}"
@@ -67,8 +67,8 @@
       ],
       "version_cmd": "gh --version",
       "sha256": {
-        "amd64": "a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033",
-        "arm64": "5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67"
+        "amd64": "1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d",
+        "arm64": "b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
       }
     },
     {
@@ -116,7 +116,7 @@
     {
       "name": "shellcheck",
       "variant": "core",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "source": {
         "github": "koalaman/shellcheck",
         "tag": "v{version}"
@@ -133,14 +133,14 @@
       ],
       "version_cmd": "shellcheck --version",
       "sha256": {
-        "amd64": "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198",
-        "arm64": "12b331c1d2db6b9eb13cfca64306b1b157a86eb69db83023e261eaa7e7c14588"
+        "amd64": "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754",
+        "arm64": "ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491"
       }
     },
     {
       "name": "shfmt",
       "variant": "core",
-      "version": "3.14.1",
+      "version": "3.15.0",
       "source": {
         "github": "mvdan/sh",
         "tag": "v{version}"
@@ -154,8 +154,8 @@
       "format": "binary",
       "version_cmd": "shfmt --version",
       "sha256": {
-        "amd64": "76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf",
-        "arm64": "5f2db09dae91fca848f7adbdd014632e921a383863a2ad7e0450ad3aba0c6489"
+        "amd64": "f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41",
+        "arm64": "80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a"
       }
     },
     {
@@ -278,7 +278,7 @@
     {
       "name": "trivy",
       "variant": "core",
-      "version": "0.76.2",
+      "version": "0.77.0",
       "source": {
         "github": "aquasecurity/trivy",
         "tag": "v{version}"
@@ -295,8 +295,8 @@
       ],
       "version_cmd": "trivy --version",
       "sha256": {
-        "amd64": "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf",
-        "arm64": "ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3"
+        "amd64": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+        "arm64": "fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595"
       }
     },
     {
@@ -420,7 +420,7 @@
     {
       "name": "opencode",
       "variant": "ai",
-      "version": "2.4.2",
+      "version": "2.4.5",
       "source": {
         "github": "anomalyco/opencode",
         "tag": "v{version}",
@@ -439,8 +439,8 @@
       ],
       "version_cmd": "opencode --version",
       "sha256": {
-        "amd64": "452912288f934d1771bd5bd0d8611ba3a6adc3db3ac3333c37facf373770ba66",
-        "arm64": "bf8d18dde87224629341ff398e76c7c17216b9b406affc728b6c1a5c136abf93"
+        "amd64": "51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff",
+        "arm64": "d9728b00903624972871c9c19d5c66a1851f8499d532c93666acf5a465454a5e"
       }
     },
     {
