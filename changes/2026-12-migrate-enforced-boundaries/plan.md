@@ -30,6 +30,7 @@ PR 2 — branch whose last segment is `migrate-enforced-boundaries` (the seam ma
 10. Remove `.agents/commands/ship.md`; add `ship-check.md`, `commit.md`, `push.md`, `open-pr.md`. R7
     Deviation: `pr.md` became `open-pr.md` because a user-level `pr` skill shadows a project `/pr` command in Claude Code.
     Deviation: Claude Code routes a command to its `agent:` only with `context: fork` (live probe), and a forked subagent or opencode subtask cannot ask mid-run; so verifier and operator commands fork, and `/commit`, `/push`, `/open-pr` confirm in two steps (no argument previews, `yes` acts). Planner and builder commands stay in the session; their boundary applies when the session runs as that agent.
+12. Follow-up (approved 2026-12-07): retire the baked global `opencode/commands/ship.md` (same chained commit/push/PR) and remove it from earlier bakes in `opencode/bake.sh`.
 11. `scripts/multi-harness-smoke.sh`, `README.md`, `.agents/README.md`, `docs/AGENT_REFERENCE.md` — `/ship` references.
 
 Not changed: AGENTS.md; suite-generated skills (`.sdlc/generated.json`); `release.md`, `oc-health.md`, `review-local.md`, `review-agents.md`.

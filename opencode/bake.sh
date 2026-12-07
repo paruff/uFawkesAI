@@ -18,6 +18,9 @@ cp "$SRC"/{fallback.json,package.json,package-lock.json,AGENTS.md} "$DEST/"
 # __HOME__ is the one machine-specific token in opencode.jsonc.
 sed "s|__HOME__|$HOME|g" "$SRC/opencode.jsonc" > "$DEST/opencode.jsonc"
 cp "$SRC"/commands/*.md "$DEST/commands/"
+# Retired commands: cp never removes, so delete them from earlier bakes.
+# ship.md chained commit, push and PR; it is now /ship-check, /commit, /push, /open-pr.
+rm -f "$DEST/commands/ship.md"
 cp "$AGENTS_SRC"/*.md "$DEST/agents/"
 
 # Plugins: exact pins from package-lock.json, never an ad-hoc install.
