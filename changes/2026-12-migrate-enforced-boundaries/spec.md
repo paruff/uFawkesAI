@@ -1,7 +1,10 @@
 ---
 change: migrate-enforced-boundaries
-status: draft
+status: approved
 author: ufawkes-bot@users.noreply.github.com
+approved_by: phil.ruff@gmail.com
+approved_at: 2026-12-07
+approved_sha: 9941d0d
 ---
 # Enforced agent boundaries (planner/builder/verifier/operator): spec
 
