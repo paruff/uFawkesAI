@@ -22,6 +22,7 @@ PR 1 — branch `chore/migrate-enforced-boundaries`:
 6. `.agents/agents/verifier.md` — subagent; edit deny; bash allowlist; VERIFIED/INFERRED/UNKNOWN; APPROVED = cleared for operator (not "merged"). R5
 7. `.agents/agents/operator.md` — subagent; edit only `CHANGELOG.md`; push/tag/`gh pr create` allowed; merge and force-push denied; 400-line refusal. R6
 8. `scripts/hooks/agent-boundary.js` (new), `scripts/test-agent-boundary.sh` (new), `scripts/run-unit-tests.sh` (register), `.claude/settings.json` (one PreToolUse entry). R3–R6
+   Deviation (recorded in the commit that made it): the hook also refuses the operator's `gh pr merge` and force-push, so R6 holds in Claude Code too; the original design listed four rules. It also applies the verifier's bash allowlist (read from `verifier.md`'s own `permission.bash`) and refuses output redirection, because a live run showed the Claude Code verifier writing a file with `echo x > src/v.txt`.
 
 PR 2 — branch whose last segment is `migrate-enforced-boundaries` (the seam maps branch → change by it):
 
@@ -41,7 +42,8 @@ commit: load all agents in both harnesses and run the live checks below.
 
 - Operator's `"*": ask` bash rule prompts for unlisted commands — intended.
 - Verifier's bash allowlist is static; the plan's Verification Strategy cannot extend it at runtime.
-- Claude Code enforces only the hook's deny rules for Bash, not the planner's full OpenCode allowlist.
+- Claude Code enforces the verifier's bash allowlist, but only the deny rules (push, `gh pr`) for the planner, not its full OpenCode allowlist.
+- MCP tools (e.g. GitHub `create_pull_request`, opencode's `execute`) are not covered by the edit/shell rules or the hook. Follow-up.
 - PR 1 may still exceed 400 changed lines; CI flags it.
 
 ## Verification Strategy
