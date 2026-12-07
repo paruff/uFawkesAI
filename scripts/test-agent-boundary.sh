@@ -54,6 +54,25 @@ expect 2 "operator: force push" "$(bash_ operator 'git push --force origin main'
 expect 2 "operator: -f push" "$(bash_ operator 'git push -f')"
 expect 2 "bad json" 'not json'
 
+mcp() { printf '{"agent_type":"%s","tool_name":"%s","tool_input":{}}' "$1" "$2"; }
+expect 2 "verifier: Agent delegation" '{"agent_type":"verifier","tool_name":"Agent","tool_input":{}}'
+expect 0 "builder: Agent delegation" '{"agent_type":"builder","tool_name":"Agent","tool_input":{}}'
+expect 2 "builder: github MCP PR" "$(mcp builder mcp__github__create_pull_request)"
+expect 2 "builder: github MCP push" "$(mcp builder mcp__github__push_files)"
+expect 0 "builder: github MCP read" "$(mcp builder mcp__github__get_pull_request)"
+expect 0 "builder: serena edit" "$(mcp builder mcp__serena__replace_symbol_body)"
+expect 2 "planner: serena edit" "$(mcp planner mcp__serena__replace_content)"
+expect 2 "verifier: serena delete" "$(mcp verifier mcp__serena__safe_delete_symbol)"
+expect 2 "operator: github merge" "$(mcp operator mcp__github__merge_pull_request)"
+expect 0 "verifier: MCP read" "$(mcp verifier mcp__serena__find_symbol)"
+expect 0 "no agent: MCP write" '{"tool_name":"mcp__github__push_files","tool_input":{}}'
+expect 2 "operator: cd outside" "$(bash_ operator 'cd /opt/other && git push')"
+expect 2 "builder: git -C outside" "$(bash_ builder 'git -C /tmp/other status')"
+expect 2 "builder: cd home" "$(bash_ builder 'cd ~/elsewhere')"
+expect 0 "builder: cd inside" "$(bash_ builder "cd $root/scripts && ls")"
+expect 0 "builder: cd relative" "$(bash_ builder 'cd scripts && ls')"
+expect 2 "builder: write outside" "$(edit builder Write /tmp/x.txt)"
+
 if [ "$fail" -ne 0 ]; then
   exit 1
 fi

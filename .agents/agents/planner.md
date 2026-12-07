@@ -21,6 +21,27 @@ permission:
     "git commit -m *": allow
     "git push*": deny
     "gh pr *": deny
+  # Stay in the repo (shell cd/workdir and file paths), and never move the session.
+  external_directory: deny
+  "opencode_session_move": deny
+  # State-changing MCP tools (<server>_<tool>); same verbs as scripts/hooks/agent-boundary.js.
+  "*_create*": deny
+  "*_update*": deny
+  "*_delete*": deny
+  "*_merge*": deny
+  "*_push*": deny
+  "*_replace*": deny
+  "*_insert*": deny
+  "*_rename*": deny
+  "*_write*": deny
+  "*_edit*": deny
+  "*_execute*": deny
+  "*_upload*": deny
+  "*_publish*": deny
+  "*_trash*": deny
+  "*_share*": deny
+  "*_fork*": deny
+  "*_move*": deny
 ---
 
 # Agent: Planner

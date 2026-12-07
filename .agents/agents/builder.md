@@ -10,6 +10,16 @@ permission:
     "*": allow
     "git push*": deny
     "gh pr *": deny
+  # Stay in the repo (shell cd/workdir and file paths), and never move the session.
+  external_directory: deny
+  "opencode_session_move": deny
+  # GitHub changes go through @operator; MCP equivalents of push/PR are denied.
+  "github_create*": deny
+  "github_update*": deny
+  "github_delete*": deny
+  "github_merge*": deny
+  "github_push*": deny
+  "github_fork*": deny
 ---
 
 # Agent: Builder
