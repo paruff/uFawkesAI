@@ -1,5 +1,11 @@
 ---
-description: Run verification gates and confirm output before claiming completion
+description: Dispatch the read-only verifier and return its verdict
 agent: verifier
+subtask: true
+context: fork
 ---
-Run `scripts/sdlc-seam next`, then load the skill for the stage it names (review: `requesting-code-review`; ship: `verification-before-completion`). Report each gate as `✅ [Command] [X passed, Y failed] "Claim"` with fresh output, never "should pass", then run `/review-local`; a HIGH finding fails the verification.
+Verify the current change against its plan.md Verification Strategy, as `@verifier`.
+Re-run each gate and read its fresh output; then run `/review-local`.
+Mark every acceptance criterion VERIFIED, INFERRED or UNKNOWN; only all-VERIFIED approves.
+Change nothing.
+Returns: the criterion table and exactly one verdict: APPROVED, REQUEST CHANGES or ESCALATE.

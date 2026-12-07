@@ -32,16 +32,16 @@ test -d .agents/skills || fail ".agents/skills missing (agentskills.io path read
 echo "== 2. Harness parity (no shadowing, MCP sets match) =="
 bash scripts/check-harness-parity.sh || fail "harness parity check failed"
 
-echo "== 3. OpenCode commands: /plan /verify /ship /oc-health discoverable =="
+echo "== 3. OpenCode commands: /plan /verify /ship-check /oc-health discoverable =="
 # OpenCode 2.x has no merged `command` map: `debug config` lists config sources,
 # and commands are the markdown files OpenCode loads from .opencode/commands.
 opencode debug config > /dev/null || fail "opencode debug config does not load"
-for cmd in plan verify ship oc-health; do
+for cmd in plan verify ship-check commit push open-pr oc-health; do
   test -f ".opencode/commands/$cmd.md" || fail "OpenCode command '$cmd' not found at .opencode/commands/$cmd.md"
 done
 
-echo "== 4. Claude Code commands: /plan /verify /ship discoverable, doctor NOT shadowed =="
-for cmd in plan verify ship; do
+echo "== 4. Claude Code commands: /plan /verify /ship-check discoverable, doctor NOT shadowed =="
+for cmd in plan verify ship-check commit push open-pr; do
   test -f ".agents/commands/$cmd.md" || fail "Claude Code command '$cmd' not found at .agents/commands/$cmd.md"
 done
 if [ -e ".agents/commands/doctor.md" ] || [ -d ".claude/skills/doctor" ]; then
