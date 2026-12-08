@@ -24,6 +24,15 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/claude-pretooluse-secret-scan.js\""
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|Agent|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/agent-boundary.js\""
+          }
+        ]
       }
     ],
     "PostToolUse": [

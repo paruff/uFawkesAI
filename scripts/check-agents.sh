@@ -90,7 +90,7 @@ for agent in "${EXPECTED[@]}"; do
   fi
 
   # No unknown frontmatter keys.
-  unknown_keys=$(grep -E '^[a-z]+:' <<< "$fm" | grep -vE "^(name|model|variant|description|mode|hidden|color|steps|options|permission|disable|temperature|top_p):" | cut -d: -f1 || true)
+  unknown_keys=$(grep -E '^[A-Za-z]+:' <<< "$fm" | grep -vE "^(disallowedTools|name|model|variant|description|mode|hidden|color|steps|options|permission|disable|temperature|top_p):" | cut -d: -f1 || true)
   if [[ -n "$unknown_keys" ]]; then
     bad "$agent: unknown frontmatter keys: $unknown_keys"
   else

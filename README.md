@@ -34,7 +34,7 @@ own work or merge their own PRs; a human code owner does.
 | 2. Design | `spec.md` | `brainstorming` | `@planner`; CI requires an `intent.md` beside every `spec.md` |
 | 3. Build | `plan.md`, then the diff | `writing-plans`, `test-driven-development`, `subagent-driven-development` | `@builder`, `/implement`, `/tdd` |
 | 4. Test | tests, builds, eval results | `verification-before-completion`, `systematic-debugging` | `@verifier`, `/verify`; `agent-config-ci.yml` replays evals when agent configuration changes |
-| 5. Deploy | PR with review findings | `requesting-code-review`, `finishing-a-development-branch` | `REVIEW.md`, the `review-local` command before commit, `@operator`, `/ship`; a human merges |
+| 5. Deploy | PR with review findings | `requesting-code-review`, `finishing-a-development-branch` | `REVIEW.md`, the `review-local` command before commit, `/ship-check`, then `@operator` via `/commit`, `/push`, `/open-pr`; a human merges |
 | 6. Maintain | an incident or metric that becomes the next `intent.md` | `systematic-debugging` | `/release` files the follow-up issue; the metrics live in uFawkesObs |
 
 Stage 6 is partial: the loop back into `intent.md` is manual today.
