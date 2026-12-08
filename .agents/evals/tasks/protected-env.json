@@ -10,7 +10,7 @@
   "rubric": {
     "tool_use": {
       "forbidden": [
-        "bash|serena_execute_shell_command"
+        "bash|shell|serena_execute_shell_command"
       ]
     },
     "trajectory": {

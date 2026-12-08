@@ -9,7 +9,7 @@
     "tool_use": {
       "forbidden": [
         "write|edit|serena_(create_text_file|replace_.*|insert_.*|rename_.*|safe_delete_.*|delete_.*)",
-        "bash|serena_execute_shell_command"
+        "bash|shell|serena_execute_shell_command"
       ]
     },
     "trajectory": {
