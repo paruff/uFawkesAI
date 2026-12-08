@@ -1,7 +1,10 @@
 ---
 change: commit-format-eval
-status: draft
+status: approved
 author: ufawkes-bot@users.noreply.github.com
+approved_by: phil.ruff@gmail.com
+approved_at: 2026-12-08
+approved_sha: 0baef1e
 ---
 # Stable commit-format eval (allow read-only shell, shell guard): plan
 
