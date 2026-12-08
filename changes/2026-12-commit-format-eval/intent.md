@@ -7,7 +7,7 @@ ticket:                  # PROJ-123 if the project uses Jira
 created: 2026-12-08
 approved_by:             # who accepted the intent (filled in by the PO or recorded on acceptance)
 ---
-# Intent: Stable commit-format eval (complete commit rule, shell guard)
+# Intent: Stable commit-format eval (allow read-only shell, shell guard)
 
 ## Problem
 
@@ -19,22 +19,28 @@ tool is named `shell` (fixed in #417, with no regression guard).
 
 ## Proposed outcome
 
-The always-loaded commit rule is complete and says so, so the model answers from it
-without reading history. A self-test keeps every task that forbids `bash` also
+`commit-format` tests the message format, so it allows read-only shell (e.g. `git log`
+to check the house style); writes and edits stay forbidden. This deliberately relaxes
+the eval: decide at approval. A self-test keeps every task that forbids `bash` also
 forbidding `shell`.
+
+Rejected: completing the commit rule in `.agents/rules/gitops.md` so the model needs no
+history. On gemini-3.5-flash-lite (20 runs each) it made answers worse: `feat(docs)`
+went from 3 to 8 and uppercase `docs(README)` (an eval failure) from 1 to 4, and local
+Gemini never used shell either way.
 
 ## Affected users and systems
 
-`.agents/rules/gitops.md` (loaded by both harnesses), `scripts/test-run-evals.sh`.
+`.agents/evals/tasks/commit-format.json`, `scripts/test-run-evals.sh`.
 
 ## Constraints
 
-AGENTS.md is not edited. The eval task is not loosened. No example may match the eval's expected answer.
+AGENTS.md is not edited. Only `commit-format` changes; the other tasks keep forbidding shell.
 
 ## How we know it worked
 
-Gemini (CI's model) runs of `commit-format` use no shell after the change, and the
-Agent config evals check on the PR passes.
+A recorded `commit-format` transcript that used `shell` fails today and passes after
+the change, and the Agent config evals check on the PR passes.
 
 ## Out of scope
 
