@@ -123,29 +123,56 @@
       "extensions": [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]
     }
   },
-
   "mcp": {
-    // qmd: local markdown search over the repo's .qmd index (qmd skill).
-    "qmd": {
-      "type": "local",
-      "command": ["qmd", "mcp"],
-      "enabled": true
-    },
-    "serena": {
-      "type": "local",
-      "command": [
-        "uvx",
-        "--from",
-        "serena-agent==1.7.0",
-        "serena",
-        "start-mcp-server",
-        "--project-from-cwd",
-        "--context",
-        "agent",
-        "--open-web-dashboard",
-        "False"
-      ],
-      "enabled": true
+    "servers": {
+      // qmd: local markdown search over the repo's .qmd index (qmd skill).
+      "qmd": {
+        "type": "local",
+        "command": ["qmd", "mcp"]
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@0.0.83", "--headless"]
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "headers": { "Authorization": "Bearer {env:CONTEXT7_API_KEY}" },
+        "timeout": { "startup": 30000, "catalog": 30000, "execution": 60000 }
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "headers": { "Authorization": "Bearer {env:GITHUB_TOKEN}" },
+        "timeout": { "startup": 30000, "catalog": 30000, "execution": 60000 }
+      },
+      "sentry": {
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp",
+        "headers": { "Authorization": "Bearer {env:SENTRY_API_KEY}" },
+        "timeout": { "startup": 30000, "catalog": 30000, "execution": 60000 }
+      },
+      // OpenCode v2 negotiates the MCP protocol. "auto" probes the 2026-07-28
+      // revision first; Serena 1.7.0 only speaks the legacy initialize
+      // handshake, so auto-probing stalls and the connect times out after ~30s
+      // (seen 2026-12-02). Force legacy; timeouts are in ms.
+      "serena": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--from",
+          "serena-agent==1.7.0",
+          "serena",
+          "start-mcp-server",
+          "--project-from-cwd",
+          "--context",
+          "agent",
+          "--open-web-dashboard",
+          "False"
+        ],
+        "protocol": "legacy",
+        "timeout": { "startup": 60000, "catalog": 60000, "execution": 60000 }
+      }
     }
   },
 
@@ -165,6 +192,12 @@
   // so bare "superpowers" must never appear in this list. The `superpowers`
   // npm dependency in package.json remains solely to supply `skills.paths`
   // (below) — the authoritative, file-side registration of the skill files.
+  // No project-level .opencode/opencode.json(c) exists any more, so this
+  // grants it globally instead of per repo.
+  "permission": {
+    "external_directory": "allow"
+  },
+
   "plugin": [
     "opencode-auto-fallback",
     "superpowers@git+https://github.com/obra/superpowers.git#8ca22dba9a94f28898bbce59f2537ff4d87c747d"
