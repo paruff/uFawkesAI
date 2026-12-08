@@ -13,6 +13,20 @@ const GH_PR_MERGE = /\bgh\s+pr\s+merge\b/;
 const FORCE_PUSH =
   /\bgit\s+(-\S+(\s+[^-\s]\S*)?\s+)*push\b[^;&|]*\s(--force\S*|-f)\b/;
 const EDIT_TOOLS = new Set(["Edit", "Write", "MultiEdit", "NotebookEdit"]);
+// MCP tools are mcp__<server>__<tool>; a tool whose name carries one of these verbs
+// changes state. Same verb list as the opencode `permission` globs in the agent files.
+const MCP_MUTATING =
+  /(^|_)(create|update|delete|merge|push|replace|insert|rename|write|edit|execute|upload|publish|trash|share|fork|move)(_|$)/;
+// Directory changes in a shell command: cd/pushd <dir> and git -C <dir>.
+const DIR_ARGS = /(?:^|[;&|(]\s*)(?:cd|pushd)\s+("[^"]*"|'[^']*'|[^\s;&|)]+)|\bgit\s+-C\s+("[^"]*"|'[^']*'|\S+)/g;
+
+/** @param {string} root @param {string} p @param {string} [base] @returns {boolean} */
+function outside(root, p, base = root) {
+  const home = process.env.HOME || "";
+  const abs = path.resolve(base, p.replace(/^["']|["']$/g, "").replace(/^~(?=\/|$)/, home));
+  const rel = path.relative(root, abs);
+  return rel === ".." || rel.startsWith(".." + path.sep) || path.isAbsolute(rel);
+}
 
 // The verifier's bash allowlist: the `"<prefix>*": allow` rules in its own frontmatter
 // (the list opencode enforces), so the two harnesses share one source.
@@ -50,9 +64,22 @@ function check(input) {
   const tool = input.tool_name;
   const ti = input.tool_input || {};
   if (!agent) return null;
+  const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
+
+  if (tool === "Agent" && agent === "verifier")
+    return "verifier may not delegate: a subagent could edit what the verifier may not";
+
+  if (typeof tool === "string" && tool.startsWith("mcp__")) {
+    const [, server = "", name = ""] = tool.split("__");
+    if (!MCP_MUTATING.test(name)) return null;
+    if (agent !== "builder") return `${agent} may not use state-changing MCP tools (${tool})`;
+    if (server === "github") return `builder may not change GitHub via MCP (${tool}): hand off to @operator`;
+    return null;
+  }
 
   if (EDIT_TOOLS.has(tool)) {
-    const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
+    if (outside(root, ti.file_path || ti.notebook_path || ""))
+      return `${agent} works only inside the project (${root})`;
     const rel = path
       .relative(
         root,
@@ -71,7 +98,12 @@ function check(input) {
 
   if (tool === "Bash") {
     const cmd = ti.command || "";
-    if (agent === "verifier") return verifierBashReason(cmd, process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd());
+    for (const m of cmd.matchAll(DIR_ARGS)) {
+      const dir = m[1] || m[2];
+      if (dir && dir !== "-" && outside(root, dir, input.cwd || root))
+        return `${agent} works only inside the project (${root}), not ${dir}`;
+    }
+    if (agent === "verifier") return verifierBashReason(cmd, root);
     if (
       (agent === "planner" || agent === "builder") &&
       (GIT_PUSH.test(cmd) || GH_PR.test(cmd))

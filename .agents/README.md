@@ -47,7 +47,7 @@ The plan/build/verify steps load **Superpowers** skills (`brainstorming`,
 | ------------------------------------------- | ------------------------ |
 | "Plan how to build X"                       | `@planner`               |
 | "Implement feature X"                       | `@builder`               |
-| "Implement / TDD / ship the planned work"   | `/implement`, `/tdd`, `/ship` |
+| "Implement / TDD / ship the planned work"   | `/implement`, `/tdd`, then `/ship-check` → `/commit` → `/push` → `/open-pr` |
 | "Prove it works; run tests and review"      | `@verifier`              |
 | "Review my change before I commit"         | `/review-local` (rubric: `REVIEW.md`) |
 | "Review this PR" / "Check coverage"         | `/review-agents`, `/verify` |

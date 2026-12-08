@@ -23,7 +23,7 @@ your agent's read-only/question mode (60–90% cheaper than agentic mode).
 - Workflows (fixed order, not model-selected): `.agents/workflows/discovery.md`,
   `feature.md`, `bugfix.md`.
 - Commands (cadence): `/release` weekly, plus
-  `/plan`, `/implement`, `/tdd`, `/verify`, `/review-agents`, `/ship`,
+  `/plan`, `/implement`, `/tdd`, `/verify`, `/review-agents`, `/ship-check`, `/commit`, `/push`, `/open-pr`,
   `/oc-health`.
 
 ## On-Demand Skills (Load These Explicitly)
