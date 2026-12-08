@@ -238,6 +238,19 @@ else
   echo "  FAIL per-dimension rates wrong: $(jq -c .rates "$tmp/report.json")"
 fi
 
+# OpenCode 2.x names its shell tool `shell`; 1.x and Claude Code say `bash`. A task
+# that forbids one must forbid both, or a shell call passes unseen on one harness.
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+for f in "$repo"/.agents/evals/tasks/*.json; do
+  if jq -e '[.rubric.tool_use.forbidden[]? | test("(^|\\|)bash(\\||$)")] | any' "$f" > /dev/null \
+    && ! jq -e '[.rubric.tool_use.forbidden[]? | test("(^|\\|)shell(\\||$)")] | any' "$f" > /dev/null; then
+    fail=$((fail + 1))
+    echo "  FAIL $(basename "$f"): forbids bash but not shell"
+  else
+    pass=$((pass + 1))
+  fi
+done
+
 echo
 if [ "$fail" -gt 0 ]; then
   echo "FAILED ${fail} case(s), ${pass} passed"
