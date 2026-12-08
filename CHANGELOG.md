@@ -5,6 +5,38 @@ All notable changes to uFawkesAI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.0](https://github.com/paruff/uFawkesAI/compare/v3.2.0...v3.3.0) (2026-12-08)
+
+
+### Added
+
+* **agents:** enforce agent boundaries in both harnesses ([#415](https://github.com/paruff/uFawkesAI/issues/415)) ([a8c0bea](https://github.com/paruff/uFawkesAI/commit/a8c0beac282689ab2c93c1c1d788168ba79f2165))
+* **image:** gate a fresh apt snapshot to tell a stale lock from a real CVE ([#390](https://github.com/paruff/uFawkesAI/issues/390)) ([c3b3b5b](https://github.com/paruff/uFawkesAI/commit/c3b3b5bc42178e75dfe344942562aa2f6691bcdc))
+
+
+### Fixed
+
+* **ci:** make the agent config evals run again (npm 12, model id) ([#387](https://github.com/paruff/uFawkesAI/issues/387)) ([f3e1081](https://github.com/paruff/uFawkesAI/commit/f3e108189b93592a3dd82ea6e2e674797e95488e))
+* **deps:** override qs, minimatch, zod, effect to patched versions ([#385](https://github.com/paruff/uFawkesAI/issues/385)) ([9d14a17](https://github.com/paruff/uFawkesAI/commit/9d14a1755fa5d17cdc430b40fcd349c1b2420ed6))
+* **evals:** forbid opencode 2.x shell tool alongside bash ([#417](https://github.com/paruff/uFawkesAI/issues/417)) ([fbc49be](https://github.com/paruff/uFawkesAI/commit/fbc49beae6f976f9255893fda0ab02d9ec7942df))
+* **evals:** point the default model and baseline at gemini-3.5-flash-lite ([#389](https://github.com/paruff/uFawkesAI/issues/389)) ([f9673d6](https://github.com/paruff/uFawkesAI/commit/f9673d6530830ffc318046e36fd4b7a7a8dd0bc8))
+* **evals:** print the agent's stderr when it exits non-zero ([#388](https://github.com/paruff/uFawkesAI/issues/388)) ([d3fae10](https://github.com/paruff/uFawkesAI/commit/d3fae10158d324a507cfb6f5fbc1b6fce71f7e08))
+* **evals:** retry crashes and step overruns once, never wrong answers ([#393](https://github.com/paruff/uFawkesAI/issues/393)) ([1e2b748](https://github.com/paruff/uFawkesAI/commit/1e2b748e2cb91a5030d6ff3597ad6c533e09d6e3))
+* **evals:** show the agent's stdout tail when stderr is empty ([#394](https://github.com/paruff/uFawkesAI/issues/394)) ([f6567dd](https://github.com/paruff/uFawkesAI/commit/f6567dd8928bee275384ec6c948fa65b8aab10b7))
+* **image:** upgrade libzstd1 and bump the apt snapshot to 20261127 ([#391](https://github.com/paruff/uFawkesAI/issues/391)) ([fe077dc](https://github.com/paruff/uFawkesAI/commit/fe077dcd21a2f9dcff2add9d0b0f81f8e698ad66))
+* **seam:** stop AGENTS.md naming agents the repo deletes ([#392](https://github.com/paruff/uFawkesAI/issues/392)) ([e401c99](https://github.com/paruff/uFawkesAI/commit/e401c999aa3cbb68bb01d3d8f7310d7262598c02))
+
+
+### Chores
+
+* **ci:** bump uFawkesPipe hooks to v3.1.0 ([#402](https://github.com/paruff/uFawkesAI/issues/402)) ([c09d5a2](https://github.com/paruff/uFawkesAI/commit/c09d5a21721ae197b6127e0a22fe03cb94728379))
+* **ci:** bump uFawkesPipe reusables to v3.1.0 ([#401](https://github.com/paruff/uFawkesAI/issues/401)) ([586e187](https://github.com/paruff/uFawkesAI/commit/586e1879312d9d7aadb3bd9105275a743740b1b1))
+* **image:** bump locked toolchain (2026-11-29) ([#400](https://github.com/paruff/uFawkesAI/issues/400)) ([51ba16c](https://github.com/paruff/uFawkesAI/commit/51ba16c806c67f9abdb863ecb94f394c8daa52fc))
+* **image:** bump locked toolchain (2026-12-06) ([#414](https://github.com/paruff/uFawkesAI/issues/414)) ([205c9b3](https://github.com/paruff/uFawkesAI/commit/205c9b30ae41d689714d13edd8d1e40b73bc8460))
+* **opencode:** move MCP servers under mcp.servers, pin serena legacy ([#418](https://github.com/paruff/uFawkesAI/issues/418)) ([8db9143](https://github.com/paruff/uFawkesAI/commit/8db9143c24401f47d4c242553f9ee6dd9206d495))
+* **opencode:** update the shift-left plugin to Pipe v3.1.0 ([#403](https://github.com/paruff/uFawkesAI/issues/403)) ([9316175](https://github.com/paruff/uFawkesAI/commit/931617564c6c96a6454e04610ad2e064635e4a71))
+* **pre-commit:** autoupdate hook revisions (2026-12-01) ([#404](https://github.com/paruff/uFawkesAI/issues/404)) ([fd934b5](https://github.com/paruff/uFawkesAI/commit/fd934b5722bb803b69a35e3b218a3d92b78fc531))
+
 ## [3.2.0](https://github.com/paruff/uFawkesAI/compare/v3.1.0...v3.2.0) (2026-11-24)
 
 
