@@ -18,7 +18,7 @@ permissions:
 jobs:
   main-ci-guard:
     name: "🛡️ Main CI Guard"
-    uses: paruff/uFawkesPipe/.github/workflows/reusable-main-ci-guard.yml@82f71c11a71824aa39304ccdb5ef022815449649 # v3.1.0
+    uses: paruff/uFawkesPipe/.github/workflows/reusable-main-ci-guard.yml@a16b0d5d1c92caec89decc179d5d1b6aa640539b # v3.1.1
     with:
       workflow-id: ci-quality.yml
       workflow-name: "CI Quality Gate"
