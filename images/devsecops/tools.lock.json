@@ -4,7 +4,7 @@
     {
       "name": "node",
       "variant": "core",
-      "version": "24.23.0",
+      "version": "24.24.0",
       "source": {
         "node_lts_major": "24"
       },
@@ -18,14 +18,14 @@
       "install": "prefix",
       "version_cmd": "node --version",
       "sha256": {
-        "amd64": "2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369",
-        "arm64": "2887a787e600588c0bac69748f8544b5627aff1e6957634225e6f59940297d7b"
+        "amd64": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+        "arm64": "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31"
       }
     },
     {
       "name": "uv",
       "variant": "core",
-      "version": "0.13.13",
+      "version": "0.13.15",
       "source": {
         "github": "astral-sh/uv",
         "tag": "{version}"
@@ -43,14 +43,14 @@
       ],
       "version_cmd": "uv --version",
       "sha256": {
-        "amd64": "f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9",
-        "arm64": "0fde2c32458c8679c6abfd391a99a3c313527d777859ac2331aa9882bff0aa9e"
+        "amd64": "0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab",
+        "arm64": "9c7ffc5ef480251577f6388ef1c09b5d717a61df5b23bdbd03ebf63ee9102767"
       }
     },
     {
       "name": "gh",
       "variant": "core",
-      "version": "2.106.1",
+      "version": "2.107.0",
       "source": {
         "github": "cli/cli",
         "tag": "v{version}"
@@ -67,8 +67,8 @@
       ],
       "version_cmd": "gh --version",
       "sha256": {
-        "amd64": "1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d",
-        "arm64": "b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
+        "amd64": "3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270",
+        "arm64": "2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
       }
     },
     {
@@ -95,7 +95,7 @@
     {
       "name": "yq",
       "variant": "core",
-      "version": "4.54.3",
+      "version": "4.55.1",
       "source": {
         "github": "mikefarah/yq",
         "tag": "v{version}"
@@ -109,8 +109,8 @@
       "format": "binary",
       "version_cmd": "yq --version",
       "sha256": {
-        "amd64": "129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973",
-        "arm64": "89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67"
+        "amd64": "6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9",
+        "arm64": "69d0349df0e6b6bcedc7261d4672c09169505fbbbce277e4a20dcec8ee7580e9"
       }
     },
     {
@@ -161,7 +161,7 @@
     {
       "name": "hadolint",
       "variant": "core",
-      "version": "2.15.1",
+      "version": "2.16.1",
       "source": {
         "github": "hadolint/hadolint",
         "tag": "v{version}"
@@ -175,8 +175,8 @@
       "format": "binary",
       "version_cmd": "hadolint --version",
       "sha256": {
-        "amd64": "c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507",
-        "arm64": "f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d"
+        "amd64": "a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244",
+        "arm64": "1456de767eff1cdd566a4a2f73d600f98d9f7af7e010212de98b40a02e02802e"
       }
     },
     {
@@ -206,7 +206,7 @@
     {
       "name": "ruff",
       "variant": "core",
-      "version": "0.17.6",
+      "version": "0.17.7",
       "source": {
         "github": "astral-sh/ruff",
         "tag": "{version}"
@@ -223,8 +223,8 @@
       ],
       "version_cmd": "ruff --version",
       "sha256": {
-        "amd64": "94b33791f48cd54ab35ad673a443a5c001d3e6d87effeaba9899070b700d45f3",
-        "arm64": "d4eea36ee6228f6c6bbcf0aea4ebf66fe0e595eedc6cffe628d7b8ba3623390f"
+        "amd64": "1dedddb9cf7cf14b1e15192a5b8fc916a0fcab9517ada3a1a861f9cbcdd3a3cf",
+        "arm64": "e89128ab7eee13d3d641b40098146ad7d4171f70bbb11a358838dc019a9dede3"
       }
     },
     {
@@ -350,7 +350,7 @@
     {
       "name": "helm",
       "variant": "core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "source": {
         "github": "helm/helm",
         "tag": "v{version}",
@@ -368,8 +368,8 @@
       ],
       "version_cmd": "helm version --short",
       "sha256": {
-        "amd64": "896cf63684a42a723d61c980369d6e588330927deb13676ca0d85006dd6da0ea",
-        "arm64": "4c29e286b279d170fa048ddfc3e4e83dcd069ca9c52102766ba672d7149e694d"
+        "amd64": "ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd",
+        "arm64": "1206981b10ab2ec836a94c9b9041712baf465d58bf89841d57366d4e04c80e7d"
       }
     },
     {
@@ -420,7 +420,7 @@
     {
       "name": "opencode",
       "variant": "ai",
-      "version": "2.4.5",
+      "version": "2.5.1",
       "source": {
         "github": "anomalyco/opencode",
         "tag": "v{version}",
@@ -439,14 +439,14 @@
       ],
       "version_cmd": "opencode --version",
       "sha256": {
-        "amd64": "51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff",
-        "arm64": "d9728b00903624972871c9c19d5c66a1851f8499d532c93666acf5a465454a5e"
+        "amd64": "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def",
+        "arm64": "6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372"
       }
     },
     {
       "name": "superpowers",
       "variant": "ai",
-      "version": "7.0.2",
+      "version": "7.1.0",
       "source": {
         "github": "obra/superpowers",
         "tag": "v{version}"
@@ -461,8 +461,8 @@
       "subdir": "skills",
       "version_cmd": "cat /opt/agent-skills/superpowers/VERSION",
       "sha256": {
-        "amd64": "a0bd5d862537ae2caa9a7b5546b7e597eeabda1b9ca8aa67abbbc967c9f2005e",
-        "arm64": "a0bd5d862537ae2caa9a7b5546b7e597eeabda1b9ca8aa67abbbc967c9f2005e"
+        "amd64": "0848dc58f865ae6e399201ea623d42aed18e8dff5f6a654db9b9ef01e5e8a75c",
+        "arm64": "0848dc58f865ae6e399201ea623d42aed18e8dff5f6a654db9b9ef01e5e8a75c"
       }
     }
   ]
