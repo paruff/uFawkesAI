@@ -22,7 +22,9 @@ jobs:
     uses: paruff/uFawkesPipe/.github/workflows/reusable-preflight.yml@271154e53badbd96f3ef173f92ecb06545fc1cfb # v1.16.0-beta.1
     with:
       # The hook stages run in the suite's CI image (ci-pipeline spec R4).
-      ci-image: ghcr.io/paruff/ufawkes-ci@sha256:575c812d55ca8f9c4faa5afb77dbb721969f8e866448fe7641e835be79057ee0
+      # ufawkes-ci built on fawkes-core 2.3.1 (sha256:14255528…), the core
+      # fawkes-space:2.3.1 uses; signed by uFawkesPipe (cosign verified).
+      ci-image: ghcr.io/paruff/ufawkes-ci@sha256:47d406c41f7bdf3505acfd1b30d6ec28ae9cd932c004a452586a7778e57cf4ed
       pr-size-limit: 400
       commit-format: conventional
       emergency-bypass: true
